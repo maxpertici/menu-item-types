@@ -3,8 +3,8 @@ Contributors: maxpertici
 Donate link: 
 Tags: Menu, Custom, Nav item
 Requires at least: 5.8
-Tested up to: 6.9.3
-Stable tag: 1.7
+Tested up to: 7.0
+Stable tag: 1.8
 Requires PHP: 8.0
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -131,6 +131,10 @@ Menu Item Types does not provide graphic formatting. It provides the tools to cr
 Menu Item Types adds a new ACF location to target different types of menu items.
 
 == Changelog ==
+
+= 1.8 =
+* Check compatibility on wp7
+* Bump plugin version
 
 = 1.7 =
 * Fix : mitypes_init hook timing
