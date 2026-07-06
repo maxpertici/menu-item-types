@@ -5,7 +5,10 @@
   "main": "gulpfile.js",
   "dependencies": {},
   "devDependencies": {},
-  "scripts": {},
+  "scripts": {
+    "wp-env": "wp-env start",
+    "wp-env:legacy": "wp-env start --config=.wp-env.legacy.json"
+  },
   "keywords": [],
   "author": "maxpertici",
   "license": "ISC"
