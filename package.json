@@ -6,8 +6,8 @@
   "dependencies": {},
   "devDependencies": {},
   "scripts": {
-    "wp-env": "wp-env start",
-    "wp-env:legacy": "wp-env start --config=.wp-env.legacy.json"
+      "wp-env:start": "npx @wordpress/env start --update",
+    "wp-env:legacy": "npx @wordpress/env start --update --config=.wp-env.legacy.json"
   },
   "keywords": [],
   "author": "maxpertici",
