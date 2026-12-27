@@ -13,7 +13,7 @@ use MXP\MITypes\MenuItemTypes\MenuItemTypesFactory;
  * render_callback
  * callback
  *
- * @param array|object $args Array of settings, or MXP\MITypes\MenuItemTypes\MenuItemType object
+ * @param array|object $args Array of settings, or object (see MXP\MITypes\MenuItemTypes\MenuItemType)
  * @return bool false if the type is refused
  */
 function mitypes_register_type( $args = array() ){

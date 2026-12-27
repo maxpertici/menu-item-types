@@ -6,13 +6,41 @@ use MXP\MITypes\App;
 use MXP\MITypes\Plugin;
 use MXP\MITypes\Base\Singleton;
 
-final class MenuItemTypesFactory extends Singleton {
+class MenuItemTypesFactory extends Singleton {
 
 	protected App|null $app = null ;
 	protected bool $isLoaded = false;
 	protected bool $isCollected = false;
 	protected array $buildinTypes = [];
 	protected array $pluginTypes = [];
+
+	private static ?MenuItemTypesFactory $current = null;
+
+	/**
+	 * Return the factory, shared with its child classes.
+	 *
+	 * To replace it, filter "mitypes_factory_class" before the mitypes_init hook.
+	 *
+	 * @return static
+	 */
+	public static function instance(): static {
+
+		if( null === self::$current ){
+			$class = apply_filters( 'mitypes_factory_class', static::class );
+
+			if( ! is_string( $class ) || ! is_a( $class, self::class, true ) ){
+				_doing_it_wrong( __METHOD__, 'mitypes_factory_class must return a child class of MenuItemTypesFactory.', '1.9' );
+				$class = static::class;
+			}
+			self::$current = new $class();
+		}
+
+		if( ! self::$current instanceof static ){
+			throw new \LogicException( static::class . ' is not the current factory : use the mitypes_factory_class filter.' );
+		}
+
+		return self::$current;
+	}
 
 	/**
 	 * Load the factory && inject the app as a dependency
@@ -45,6 +73,9 @@ final class MenuItemTypesFactory extends Singleton {
 				continue;
 			}
 			$settings = include $directory . $file ;
+			if( MenuItemType::isType( $settings ) ){
+				$settings = MenuItemType::toArray( $settings );
+			}
 			if( ! is_array( $settings ) ){
 				continue;
 			}
@@ -70,8 +101,14 @@ final class MenuItemTypesFactory extends Singleton {
 			return false;
 		}
 
-		// MenuItemType objects are converted later, once translations are available.
-		if( ! $type instanceof MenuItemType ){
+		// Objects are converted later, once translations are available.
+		if( MenuItemType::isType( $type ) ){
+
+			if( ! MenuItemType::hasOutput( $type ) ){
+				return false;
+			}
+
+		} else {
 
 			$type = wp_parse_args( $type, [
 				'slug'        => null,
@@ -111,8 +148,13 @@ final class MenuItemTypesFactory extends Singleton {
 
 		$types = [];
 		foreach( $items as $i => $type ){
-			if( $type instanceof MenuItemType ){
-				$type = $type->toArray();
+			if( MenuItemType::isType( $type ) ){
+				$type = MenuItemType::toArray( $type );
+			} elseif( is_object( $type ) ){
+				$type = get_object_vars( $type );
+			}
+			if( empty( $type['slug'] ) ){
+				continue;
 			}
 			$types[ $type['slug'] ] = $type ;
 		}
