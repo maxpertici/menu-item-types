@@ -14,30 +14,3 @@ function mitypes_set_menu_item_type_css( item_id, item_type, hide_url = false  )
     }
 
 }
-
-
-
-/**
- * 
- * 
- */
-function mitypes_item_type_chekbox_handler(){
-
-        
-    jQuery('#mitypes-item-type-custom-metabox input[type="checkbox"]').on('change', function() {
-        jQuery(this).parent().parent().parent().find('input[type="checkbox"]').not(this).prop('checked', false)
-     });
-
-
-    jQuery('#mitypes-item-type-post_type_archive-metabox input[type="checkbox"]').on('change', function() {
-        jQuery(this).parent().parent().parent().find('input[type="checkbox"]').not(this).prop('checked', false)
-     });
-}
-
-
-
-
-jQuery(document).on('ready', function(){
-    
-    mitypes_item_type_chekbox_handler();
-});
