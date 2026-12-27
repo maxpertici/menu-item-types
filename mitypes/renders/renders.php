@@ -63,7 +63,7 @@ function mitypes_menu_item_custom_output( $item_output, $item, $depth, $args ) {
             isset($menu_item_types['plugin'][$custom_item_type]['render_callback'])
             && is_callable($menu_item_types['plugin'][$custom_item_type]['render_callback'])
         ) {
-            $custom_menu_item_html = call_user_func($menu_item_types['plugin'][$custom_item_type]['render_callback'], $item, $custom_item_type, $args, $depth);
+            $custom_menu_item_html = call_user_func($menu_item_types['plugin'][$custom_item_type]['render_callback'], $item, $custom_item_type, $args, $depth, $attributes);
         } else {
             ob_start();
 

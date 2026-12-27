@@ -10,6 +10,7 @@ final class MenuItemTypesFactory extends Singleton {
 
 	protected App|null $app = null ;
 	protected bool $isLoaded = false;
+	protected bool $isCollected = false;
 	protected array $buildinTypes = [];
 	protected array $pluginTypes = [];
 
@@ -55,6 +56,47 @@ final class MenuItemTypesFactory extends Singleton {
     }
 
 	/**
+	 * Register a type, from an array or an object
+	 *
+	 * Must be called before acf/init, ideally on mitypes_init.
+	 *
+	 * @param array|object $type
+	 * @return bool false if the type is refused
+	 */
+	public function register( array|object $type ): bool {
+
+		if( $this->isCollected ){
+			_doing_it_wrong( __METHOD__, 'Menu item types must be registered on the mitypes_init hook.', '1.9' );
+			return false;
+		}
+
+		// MenuItemType objects are converted later, once translations are available.
+		if( ! $type instanceof MenuItemType ){
+
+			$type = wp_parse_args( $type, [
+				'slug'        => null,
+				'icon'        => null,
+				'label'       => null,
+				'field-group' => null,
+				'render'      => null,
+			] );
+
+			$has_render = $type['render'] || ( isset( $type['render_callback'] ) && is_callable( $type['render_callback'] ) );
+
+			if( ! $type['slug'] || ! $type['label'] || ! $has_render ){
+				return false;
+			}
+		}
+
+		add_filter( 'mitypes_item_types', function( $types ) use ( $type ) {
+			$types[] = $type;
+			return $types;
+		} );
+
+		return true;
+	}
+
+	/**
 	 * Register Plugin Types
 	 *
 	 * @return void
@@ -63,11 +105,15 @@ final class MenuItemTypesFactory extends Singleton {
 
 		$items = apply_filters( 'mitypes_item_types', [] );
 		$items = apply_filters( 'mitypes/item_types', $items  );
+		$this->isCollected = true;
 
 		ksort( $items ); // TODO : Sort by label
 
 		$types = [];
 		foreach( $items as $i => $type ){
+			if( $type instanceof MenuItemType ){
+				$type = $type->toArray();
+			}
 			$types[ $type['slug'] ] = $type ;
 		}
 		$this->pluginTypes = $types ;

@@ -1,4 +1,7 @@
 <?php
+
+use MXP\MITypes\MenuItemTypes\MenuItemTypesFactory;
+
 /**
  * Register Menu Item Type
  * 
@@ -7,29 +10,17 @@
  * label
  * field-group
  * render
+ * render_callback
  * callback
  *
- * @return void
+ * @param array|object $args Array of settings, or MXP\MITypes\MenuItemTypes\MenuItemType object
+ * @return bool false if the type is refused
  */
 function mitypes_register_type( $args = array() ){
-
-    $defaults = array(
-        'slug'        => null,
-        'icon'        => null,
-        'label'       => null,
-        'field-group' => null,
-        'render'      => null,
-    );
-
-    // check $type requirements
-    $type = wp_parse_args( $args, $defaults );
-    if( ! $type['slug'] || ! $type['label'] || ! $type['render'] ){
-        return;
+    // Query strings have always been accepted, through wp_parse_args()
+    if( ! is_object( $args ) ){
+        $args = wp_parse_args( $args );
     }
 
-    // Add to mitypes_item_types
-    add_filter( 'mitypes_item_types', function( $types ) use ( $type ) {
-        $types[] = $type;
-        return $types;
-    } );
+    return MenuItemTypesFactory::instance()->register( $args );
 }

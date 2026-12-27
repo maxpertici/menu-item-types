@@ -71,6 +71,33 @@ $args = array(
 );
 `
 
+You can also declare your type as an object :
+
+`
+function register_my_card_type(){
+
+    class My_Card_Type extends \MXP\MITypes\MenuItemTypes\MenuItemType {
+
+        public function getSlug(): string { return 'my-card'; }
+
+        public function getLabel(): string { return __( 'My Card', 'my-card' ); }
+
+        // Must return the HTML. $attributes is already escaped.
+        public function render( $item, $args, int $depth, string $attributes ): string {
+            return '<a' . $attributes . '>' . esc_html( $item->title ) . '</a>';
+        }
+
+        // Optional : getIcon(), getFieldGroup() and boot() to attach your hooks
+    }
+
+    mitypes_register_type( new My_Card_Type() );
+}
+add_action( 'mitypes_init', 'register_my_card_type' );
+`
+
+The factory can be used directly too, with an array or an object :
+`\MXP\MITypes\MenuItemTypes\MenuItemTypesFactory::instance()->register( new My_Card_Type() );`
+
 And finally, you can work in the render with some variables.
 You have two variables available:
 
