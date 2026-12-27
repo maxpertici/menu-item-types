@@ -48,7 +48,9 @@ function mitypes_setup_nav_menu_item( $menu_item ){
 
         foreach( $mitypes_item_types_prefix as $mitypes_type_prefix ){
 
-            if( strpos( $mitypes_data , $mitypes_type_prefix ) === 0 ){
+            // Match the whole slug: "image" must not catch "image_gallery".
+            // The slug ends the URL, or is followed by the data added by the metaboxes.
+            if( $mitypes_data === $mitypes_type_prefix || strpos( $mitypes_data , $mitypes_type_prefix . '_menu-item-title=' ) === 0 ){
 
                 $app = App::instance();
 
@@ -64,6 +66,7 @@ function mitypes_setup_nav_menu_item( $menu_item ){
                     'item_data' => $mitypes_item_key
                 );
                 $is_mitypes_item = true ;
+                break;
             }
 
         }

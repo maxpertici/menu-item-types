@@ -94,6 +94,9 @@ function mitypes_item_type_post_type_archive_metabox(){
 				global $_nav_menu_placeholder;
 
 				foreach( $cpts as $item ){
+
+					// Each item needs its own ID, otherwise only the last checked one is added
+					$_nav_menu_placeholder = ( 0 > $_nav_menu_placeholder ) ? (int) $_nav_menu_placeholder - 1 : -1;
 					
 					$url = get_post_type_archive_link(  $item->name ) ;
 

@@ -162,6 +162,9 @@ function mitypes_item_type_custom_metabox(){
 
 					if( ! isset( $item['slug'] ) ){ continue ; }
 
+					// Each item needs its own ID, otherwise only the last checked one is added
+					$_nav_menu_placeholder = ( 0 > $_nav_menu_placeholder ) ? (int) $_nav_menu_placeholder - 1 : -1;
+
 					$mitypes_custom_item_tag = '#mitypes_' . esc_html( $item['slug'] ) ;
 					$menu_item_data = array(
 						'menu-item-title'  => __( 'MITYPES', 'menu-item-types' )
