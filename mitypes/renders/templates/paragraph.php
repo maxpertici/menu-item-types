@@ -22,7 +22,7 @@ $p_tags = apply_filters( 'mitypes_wpkses_paragraph_tags', $p_tags );
 echo wp_kses( $args->before, $p_tags );
 echo '<div' . $attributes . '>';
 
-    echo wp_kses( $args->link_before, $p_tags ) . '<p>' . esc_html( $p ) . '</p>' . wp_kses( $args->link_after, $p_tags );
+    echo wp_kses( $args->link_before, $p_tags ) . '<p>' . str_replace( '&lt;br /&gt;', '<br />', esc_html( $p ) ) . '</p>' . wp_kses( $args->link_after, $p_tags );
 
 echo '</div>';
 echo wp_kses( $args->after, $p_tags );
