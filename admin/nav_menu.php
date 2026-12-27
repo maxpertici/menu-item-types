@@ -1,5 +1,6 @@
 <?php
 
+use MXP\MITypes\App;
 use MXP\MITypes\MenuItemTypes\MenuItemTypesFactory;
 
 defined( 'ABSPATH' ) or	die();
@@ -19,7 +20,8 @@ function mitypes_nav_menu_enqueue_scripts( $hook ){
         wp_enqueue_style( 'mitypes_nav_menu_style' );
     }
 
-    wp_register_script( 'mitypes_nav_menu_script', plugins_url( './js/mitypes-nav-menu.js', __FILE__ ), false, true);
+    // Must stay in the head : the menu items markup calls it from inline scripts.
+    wp_register_script( 'mitypes_nav_menu_script', plugins_url( './js/mitypes-nav-menu.js', __FILE__ ), array( 'jquery' ), App::instance()->getVersion(), false );
     wp_enqueue_script( 'mitypes_nav_menu_script' );
 
 }

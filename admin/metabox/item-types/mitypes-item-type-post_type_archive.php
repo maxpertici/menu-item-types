@@ -69,7 +69,7 @@ function mitypes_item_type_post_type_archive_metabox(){
 
 	// Inform user no CPTs available to be shown.
 	if ( empty( $cpts ) ) {
-		echo '<p>' . esc_html__( 'No items.', 'menu-iem-types' ) . '</p>';
+		echo '<p>' . esc_html__( 'No items.', 'menu-item-types' ) . '</p>';
 		return;
 	}
 	

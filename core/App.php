@@ -40,7 +40,8 @@ final class App extends Plugin {
 	 */
 	public function init(){
 
-		add_action('init', [ $this, 'loadTranslations' ]);
+		// Before acf/init (init, priority 5) : the types labels are translated there.
+		add_action('init', [ $this, 'loadTranslations' ], 0 );
 
 		if( ! $this->isAcfLoaded() ){
 			add_action('admin_notices',  [ $this, 'adminNoticeAcfPluginRequired' ] );
@@ -68,7 +69,7 @@ final class App extends Plugin {
 		$locale = get_user_locale();
 		$locale = apply_filters( 'plugin_locale', $locale, 'menu-item-types' );
 		load_textdomain( 'menu-item-types', WP_LANG_DIR . '/plugins/menu-item-types-' . $locale . '.mo' );
-		load_plugin_textdomain( 'menu-item-types', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+		load_plugin_textdomain( 'menu-item-types', false, dirname( plugin_basename( $this->directoryPath . 'menu-item-types.php' ) ) . '/languages/' );
 	}
 
 
