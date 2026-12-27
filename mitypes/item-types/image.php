@@ -30,17 +30,6 @@ function mitypes_load_nav_menu_image_item_sizes( $field ) {
 }
 
 
-function mitypes_nav_menu_enqueue_scripts__for_image_type( $hook ){
-
-    if ( 'nav-menus.php' != $hook ) {
-        return;
-    }
-
-    wp_enqueue_media();
-}
-
-
-
 return [
     'slug'   => 'image',
     'label'  => __( 'Image', 'menu-item-types'),
@@ -48,7 +37,6 @@ return [
     'render' => '',
     'callback' => function(){
         add_filter('acf/load_field/name=mitypes_image_size', 'mitypes_load_nav_menu_image_item_sizes');
-        add_action( 'admin_enqueue_scripts', 'mitypes_nav_menu_enqueue_scripts__for_image_type' );
     },
     'field-group' => array(
         'key'      => $App->acf_group_prefix.'image',

@@ -29,6 +29,27 @@ add_action( 'admin_enqueue_scripts', 'mitypes_nav_menu_enqueue_scripts' );
 
 
 /**
+ * Load the ACF uploader assets (media modal, TinyMCE, link modal) up front.
+ *
+ * ACF only enqueues them when a field that needs them is rendered. A menu item
+ * added via AJAX is rendered after the page has loaded, which is too late.
+ */
+function mitypes_nav_menu_enqueue_acf_uploader( $hook ){
+
+    if ( 'nav-menus.php' != $hook ) {
+        return;
+    }
+
+    if( function_exists( 'acf_enqueue_uploader' ) ){
+        acf_enqueue_uploader();
+    }
+}
+
+add_action( 'admin_enqueue_scripts', 'mitypes_nav_menu_enqueue_acf_uploader' );
+
+
+
+/**
  * Customize custom menu item types in menu screen
  *
  * @return void
