@@ -69,6 +69,15 @@ function mitypes_menu_item_custom_output( $item_output, $item, $depth, $args ) {
 
             // path
             $path = plugin_dir_path(__FILE__) . 'templates/' . esc_html($custom_item_type) . '.php';
+
+            // opt-in : lighter & semantic markup for buildin types
+            if ( true === apply_filters( 'mitypes_semantic_markup', false, $custom_item_type, $item, $args ) ) {
+                $semantic_path = plugin_dir_path(__FILE__) . 'templates/semantic/' . $custom_item_type . '.php';
+                if ( is_file( $semantic_path ) ) {
+                    $path = $semantic_path;
+                }
+            }
+
             $path = apply_filters('mitypes_render_path', $path, $custom_item_type);
 
             if (array_key_exists($custom_item_type, $menu_item_types['buildin'])) {

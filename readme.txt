@@ -111,6 +111,14 @@ add_filter( 'mitypes_supported_types', function(){ return ['image']; } );
 
 // Disable Nav Item Icons
 add_filter( 'mitypes_nav_menu_items_has_icons', '__return_false' ) ;
+
+// Use the lighter & semantic markup for buildin types (check your menu's CSS first)
+// No link : <span>, Paragraph : <p>, Image : <span><img> with srcset, Heading : <h2> to <h6>
+add_filter( 'mitypes_semantic_markup', '__return_true' ) ;
+
+// With the semantic markup, output "No link" items which have a submenu as <button aria-expanded="false">
+// Your theme must provide the script which toggles the submenu and updates aria-expanded
+add_filter( 'mitypes_nolink_submenu_button', '__return_true' ) ;
 `
 
 == Installation ==
