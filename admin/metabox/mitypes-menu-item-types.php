@@ -93,6 +93,20 @@ function mitypes_setup_nav_menu_item( $menu_item ){
         }
 
         if( $is_mitypes_item ){
+
+            // The data meta can be missing (imported or duplicated menu, other plugin version...)
+            if( empty( $custom_item_data ) || ! is_array( $custom_item_data ) ){
+                $custom_item_data = $mitypes_item_keys['item_data'];
+            }
+
+            if( empty( $custom_item_data['menu-item-url'] ) ){
+                $custom_item_data['menu-item-url'] = $menu_item->url;
+            }
+
+            // Without its post type, an archive can't be restored : keep it as a custom link
+            if( $custom_item_type === 'post_type_archive' && empty( $custom_item_data['menu-item-object'] ) ){
+                $custom_item_type = '';
+            }
             
             // Label
             
