@@ -13,7 +13,6 @@ defined( 'ABSPATH' ) or	die();
 function mitypes_menu_item_custom_output( $item_output, $item, $depth, $args ) {
 
     $custom_item_type = get_post_meta( $item->ID , '_mitypes_custom_item_type' , true );
-    // $custom_item_data = get_post_meta( $item->ID , '_mitypes_custom_item_data' , true );
 
     // is supported ? no ? classic output.
     $factory = MenuItemTypesFactory::instance();

@@ -25,8 +25,7 @@ function mitypes_setup_nav_menu_item( $menu_item ){
 
         //Check flag FIRST, only deal with URL if flag hasn't been set
 		$custom_item_type = '';
-        $custom_item_data = '';
-        
+
         $mitypes_data = $menu_item->url ;
         $url = '';
         
@@ -75,10 +74,8 @@ function mitypes_setup_nav_menu_item( $menu_item ){
             if( isset( $menu_item->post_status ) && $menu_item->post_status == 'draft' ){
         
                 update_post_meta( $menu_item->ID , '_mitypes_custom_item_type' , $mitypes_item_keys['item_type'] );
-                update_post_meta( $menu_item->ID , '_mitypes_custom_item_data' , $mitypes_item_keys['item_data'] );
 
                 $custom_item_type = get_post_meta( $menu_item->ID , '_mitypes_custom_item_type' , true );
-                $custom_item_data = get_post_meta( $menu_item->ID , '_mitypes_custom_item_data' , true );
             
             }
 
@@ -86,7 +83,6 @@ function mitypes_setup_nav_menu_item( $menu_item ){
             else{
 
                 $custom_item_type = get_post_meta( $menu_item->ID , '_mitypes_custom_item_type' , true );
-                $custom_item_data = get_post_meta( $menu_item->ID , '_mitypes_custom_item_data' , true );
                 
             }
 
@@ -113,7 +109,10 @@ function mitypes_setup_nav_menu_item( $menu_item ){
             //     $label =  esc_html( $menu_item_types[ $custom_item_type ][ 'label' ] );
             // }
 
-            if( $custom_item_type === 'post_type_archive' ){
+            // The data is carried by the URL until the menu is saved.
+            $custom_item_data = $mitypes_item_keys['item_data'];
+
+            if( $custom_item_type === 'post_type_archive' && isset( $custom_item_data['menu-item-object'] ) ){
                 $menu_item->object  = $custom_item_data['menu-item-object'];
                 $menu_item->type    = 'post_type_archive';
 
@@ -124,7 +123,10 @@ function mitypes_setup_nav_menu_item( $menu_item ){
                 $menu_item->type_label = esc_html( $label );
             }
             
-            $menu_item->url = esc_url( $custom_item_data['menu-item-url'] );
+            // Once saved, the URL is already the final one.
+            if( isset( $custom_item_data['menu-item-url'] ) ){
+                $menu_item->url = esc_url( $custom_item_data['menu-item-url'] );
+            }
         }
 
 
@@ -134,3 +136,13 @@ function mitypes_setup_nav_menu_item( $menu_item ){
 }
 
 add_filter( 'wp_setup_nav_menu_item' , 'mitypes_setup_nav_menu_item' );
+
+
+/**
+ * Remove the meta written by versions <= 1.8, item by item, when a menu is saved
+ */
+function mitypes_delete_legacy_item_data( $menu_id, $menu_item_db_id ){
+    delete_post_meta( $menu_item_db_id, '_mitypes_custom_item_data' );
+}
+
+add_action( 'wp_update_nav_menu_item', 'mitypes_delete_legacy_item_data', 10, 2 );
