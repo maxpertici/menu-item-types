@@ -87,7 +87,7 @@ function register_my_card_type(){
             return '<a' . $attributes . '>' . esc_html( $item->title ) . '</a>';
         }
 
-        // Optional : getIcon(), getFieldGroup(), boot() to attach your hooks,
+        // Optional : getIcon(), getFieldGroup(), isLink(), boot() to attach your hooks,
         // and getTemplate() to use a render file instead of render()
     }
 
@@ -102,7 +102,9 @@ The registry can be used directly too, with an array or an object :
 No hook is required : register from your theme's functions.php, or from a plugin on `plugins_loaded` or later. The type is loaded at the right time.
 
 Extending Type is optional : any object with the same methods works, so your class can be declared before Menu Item Types is loaded.
-The buildin types can be extended too, for example `\MXP\MITypes\Types\Heading`.
+The buildin types can be extended too, for example `\MXP\MITypes\Types\Heading` : change getSlug() and getLabel(), and your type gets its own copy of the fields and the same output.
+
+Each slug must be unique : a slug already used, by a buildin type or another one, is refused.
 
 To replace the registry by your own child class, add this before the first type is registered :
 `add_filter( 'mitypes_registry_class', function(){ return My_Registry::class; } );`

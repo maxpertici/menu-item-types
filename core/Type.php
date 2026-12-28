@@ -27,7 +27,8 @@ abstract class Type {
 	/**
 	 * Front output of the menu item. Return the HTML or echo it.
 	 *
-	 * Not used if getTemplate() is overridden.
+	 * Between render() and getTemplate(), the one of the most derived class is used,
+	 * getTemplate() if both are in the same class.
 	 *
 	 * @param \WP_Post $item       The menu item
 	 * @param object   $args       The wp_nav_menu() arguments
@@ -53,6 +54,15 @@ abstract class Type {
 	 */
 	public function getIcon(): string {
 		return '';
+	}
+
+	/**
+	 * Does the output use the link attributes (href, target, rel, title) ?
+	 *
+	 * @return bool
+	 */
+	public function isLink(): bool {
+		return true;
 	}
 
 	/**
@@ -111,12 +121,22 @@ abstract class Type {
 
 		$template = method_exists( $type, 'getTemplate' ) ? (string) $type->getTemplate() : '';
 
+		// A child class which only overrides render() must not keep the template of its parent
+		if( '' !== $template && method_exists( $type, 'render' ) ){
+			$render_class   = ( new \ReflectionMethod( $type, 'render' ) )->getDeclaringClass()->getName();
+			$template_class = ( new \ReflectionMethod( $type, 'getTemplate' ) )->getDeclaringClass()->getName();
+			if( is_subclass_of( $render_class, $template_class ) ){
+				$template = '';
+			}
+		}
+
 		$settings = [
 			'slug'        => $type->getSlug(),
 			'icon'        => method_exists( $type, 'getIcon' ) ? $type->getIcon() : '',
 			'label'       => $type->getLabel(),
 			'field-group' => method_exists( $type, 'getFieldGroup' ) ? $type->getFieldGroup() : null,
 			'render'      => $template,
+			'is-link'     => method_exists( $type, 'isLink' ) ? (bool) $type->isLink() : true,
 		];
 
 		if( method_exists( $type, 'boot' ) ){

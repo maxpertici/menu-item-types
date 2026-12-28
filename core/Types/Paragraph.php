@@ -19,19 +19,23 @@ class Paragraph extends Type {
 		return dirname( __DIR__, 2 ) . '/mitypes/renders/templates/paragraph.php';
 	}
 
+	public function isLink(): bool {
+		return false;
+	}
+
 	public function getFieldGroup(): array|string|null {
 
 		$app = App::instance();
 
 		return array(
 
-			'key'      => $app->acf_group_prefix.'paragraph',
+			'key'      => $app->acf_group_prefix . $this->getSlug(),
 			'title'    => __( 'Paragraph settings group', 'menu-item-types' ),
 
 			'fields' => array(
 
 				array(
-					'key'   => $app->acf_field_prefix . 'paragraph_text',
+					'key'   => $app->acf_field_prefix . $this->getSlug() . '_text',
 					'label' => __( 'Text' , 'menu-item-types'),
 					'name'  => 'mitypes_paragraph_text',
 					'type'  => 'textarea',
@@ -60,7 +64,7 @@ class Paragraph extends Type {
 					array(
 						'param' => 'mitypes',
 						'operator' => '==',
-						'value' => 'paragraph',
+						'value' => $this->getSlug(),
 					),
 				),
 			),

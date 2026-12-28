@@ -11,6 +11,7 @@ class Registry extends Singleton {
 	protected bool $isCollected = false;
 	protected array $buildinTypes = [];
 	protected array $pluginTypes = [];
+	protected array $registeredSlugs = [];
 
 	private static ?Registry $current = null;
 
@@ -90,6 +91,8 @@ class Registry extends Singleton {
 	 * Can be called at any time once the plugin is loaded : the type waits for
 	 * acf/init if needed, or is loaded right away after it.
 	 *
+	 * The slug must be unique : a slug already used is refused.
+	 *
 	 * @param array|object $type
 	 * @return bool false if the type is refused
 	 */
@@ -119,15 +122,29 @@ class Registry extends Singleton {
 			}
 		}
 
+		$slug = (string) ( is_array( $type ) ? $type['slug'] : $type->getSlug() );
+
+		if( '' === $slug ){
+			return false;
+		}
+
+		if( $this->isSlugUsed( $slug ) ){
+			_doing_it_wrong( __METHOD__, esc_html( sprintf( 'The menu item type "%s" is already registered.', $slug ) ), '1.9' );
+			return false;
+		}
+
 		if( $this->isCollected ){
 			$type = $this->normalizeType( $type );
 			if( null === $type ){
 				return false;
 			}
+			$this->registeredSlugs[] = $slug;
 			$this->pluginTypes[ $type['slug'] ] = $type;
 			$this->loadTypeFields( $type );
 			return true;
 		}
+
+		$this->registeredSlugs[] = $slug;
 
 		add_filter( 'mitypes_item_types', function( $types ) use ( $type ) {
 			$types[] = $type;
@@ -135,6 +152,26 @@ class Registry extends Singleton {
 		} );
 
 		return true;
+	}
+
+	/**
+	 * Is the slug used by a buildin type or a registered one ?
+	 *
+	 * Buildin types are named after their file, as they may not be loaded yet.
+	 *
+	 * @param string $slug
+	 * @return bool
+	 */
+	protected function isSlugUsed( string $slug ): bool {
+
+		$buildin = array_map(
+			fn( $file ) => basename( $file, '.php' ),
+			glob( dirname( __DIR__ ) . '/mitypes/item-types/*.php' ) ?: []
+		);
+
+		return in_array( $slug, $buildin, true )
+			|| in_array( $slug, $this->registeredSlugs, true )
+			|| isset( $this->pluginTypes[ $slug ] );
 	}
 
 	/**

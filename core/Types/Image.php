@@ -23,16 +23,20 @@ class Image extends Type {
 		add_filter( 'acf/load_field/name=mitypes_image_size', 'mitypes_load_nav_menu_image_item_sizes' );
 	}
 
+	public function isLink(): bool {
+		return false;
+	}
+
 	public function getFieldGroup(): array|string|null {
 
 		$app = App::instance();
 
 		return array(
-			'key'      => $app->acf_group_prefix.'image',
+			'key'      => $app->acf_group_prefix . $this->getSlug(),
 			'title'    => __( 'Image settings group', 'menu-item-types' ),
 			'fields' => array(
 				array(
-					'key' => $app->acf_field_prefix.'image_selector',
+					'key' => $app->acf_field_prefix . $this->getSlug() . '_selector',
 					'label' => __( 'Image', 'menu-item-types' ),
 					'name' => 'mitypes_image_media',
 
@@ -61,7 +65,7 @@ class Image extends Type {
 				),
 
 				array(
-					'key'   => $app->acf_field_prefix.'image_size',
+					'key'   => $app->acf_field_prefix . $this->getSlug() . '_size',
 					'label' => __( 'Size', 'menu-item-types' ),
 					'name'  => 'mitypes_image_size',
 
@@ -94,7 +98,7 @@ class Image extends Type {
 					array(
 						'param' => 'mitypes',
 						'operator' => '==',
-						'value' => 'image',
+						'value' => $this->getSlug(),
 					),
 				),
 			),

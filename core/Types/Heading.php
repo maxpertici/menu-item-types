@@ -19,16 +19,20 @@ class Heading extends Type {
 		return dirname( __DIR__, 2 ) . '/mitypes/renders/templates/heading.php';
 	}
 
+	public function isLink(): bool {
+		return false;
+	}
+
 	public function getFieldGroup(): array|string|null {
 
 		$app = App::instance();
 
 		return array(
-			'key'    => $app->acf_group_prefix.'heading',
+			'key'    => $app->acf_group_prefix . $this->getSlug(),
 			'title'  => __( 'Heading settings group', 'menu-item-types' ),
 			'fields' => array(
 				array(
-					'key'   => $app->acf_field_prefix . 'heading_selector',
+					'key'   => $app->acf_field_prefix . $this->getSlug() . '_selector',
 					'label' => __( 'Heading level' , 'menu-item-types'),
 					'name'  => 'mitypes_heading_selector',
 					'type'  => 'select',
@@ -66,7 +70,7 @@ class Heading extends Type {
 					array(
 						'param'    => 'mitypes',
 						'operator' => '==',
-						'value'    => 'heading',
+						'value'    => $this->getSlug(),
 					),
 				),
 			),

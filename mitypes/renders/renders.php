@@ -121,15 +121,16 @@ add_filter( 'nav_menu_css_class' , 'mitypes_nav_menu_item_class', 10, 4 );
 
 
 /**
- * Handle attributes : skip href
+ * Handle attributes : skip href for the types which are not links
  */
 
 function mitypes_nav_menu_link_attributes_skiper( $atts, $item, $args, $depth, $custom_item_type ){
 
-	if( 'heading'   === $custom_item_type ){ unset( $atts['href'], $atts['target'], $atts['rel'], $atts['title'] ) ; }
-	if( 'image'     === $custom_item_type ){ unset( $atts['href'], $atts['target'], $atts['rel'], $atts['title'] ) ; }
-	if( 'nolink'    === $custom_item_type ){ unset( $atts['href'], $atts['target'], $atts['rel'], $atts['title'] ) ; }
-	if( 'paragraph' === $custom_item_type ){ unset( $atts['href'], $atts['target'], $atts['rel'], $atts['title'] ) ; }
+	foreach( Registry::instance()->getTypes() as $collection ){
+		if( false === ( $collection[ $custom_item_type ]['is-link'] ?? true ) ){
+			unset( $atts['href'], $atts['target'], $atts['rel'], $atts['title'] );
+		}
+	}
 
 	return $atts ;
 }

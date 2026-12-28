@@ -19,13 +19,17 @@ class NoLink extends Type {
 		return dirname( __DIR__, 2 ) . '/mitypes/renders/templates/nolink.php';
 	}
 
+	public function isLink(): bool {
+		return false;
+	}
+
 	public function getFieldGroup(): array|string|null {
 
 		$app = App::instance();
 
 		return array(
 
-			'key'      => $app->acf_group_prefix.'nolink',
+			'key'      => $app->acf_group_prefix . $this->getSlug(),
 			'title'    => __( 'Nolink settings group', 'menu-item-types' ),
 
 			'fields'   => array(),
@@ -35,7 +39,7 @@ class NoLink extends Type {
 					array(
 						'param' => 'mitypes',
 						'operator' => '==',
-						'value' => 'nolink',
+						'value' => $this->getSlug(),
 					),
 				),
 			),
