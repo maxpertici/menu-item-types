@@ -102,7 +102,7 @@ abstract class MenuItemType {
 	}
 
 	/**
-	 * Convert an object to the array format used by the factory
+	 * Convert an object to the array format used by the registry
 	 *
 	 * @param object $type
 	 * @return array

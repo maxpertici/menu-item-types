@@ -1,6 +1,6 @@
 <?php
 
-use MXP\MITypes\MenuItemTypes\MenuItemTypesFactory;
+use MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry;
 
 /**
  * Register Menu Item Type
@@ -22,5 +22,5 @@ function mitypes_register_type( $args = array() ){
         $args = wp_parse_args( $args );
     }
 
-    return MenuItemTypesFactory::instance()->register( $args );
+    return MenuItemTypesRegistry::instance()->register( $args );
 }

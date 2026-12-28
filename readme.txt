@@ -96,14 +96,14 @@ function register_my_card_type(){
 add_action( 'mitypes_init', 'register_my_card_type' );
 `
 
-The factory can be used directly too, with an array or an object :
-`\MXP\MITypes\MenuItemTypes\MenuItemTypesFactory::instance()->register( new My_Card_Type() );`
+The registry can be used directly too, with an array or an object :
+`\MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry::instance()->register( new My_Card_Type() );`
 
 Extending MenuItemType is optional : any object with the same methods works, so your class can be declared before Menu Item Types is loaded.
 The buildin types can be extended too, for example `\MXP\MITypes\MenuItemTypes\Types\Heading`.
 
-To replace the factory by your own child class, add this before the `mitypes_init` hook :
-`add_filter( 'mitypes_factory_class', function(){ return My_Factory::class; } );`
+To replace the registry by your own child class, add this before the `mitypes_init` hook :
+`add_filter( 'mitypes_registry_class', function(){ return My_Registry::class; } );`
 
 And finally, you can work in the render with some variables.
 You have two variables available:

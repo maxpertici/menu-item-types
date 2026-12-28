@@ -1,6 +1,6 @@
 <?php
 
-use MXP\MITypes\MenuItemTypes\MenuItemTypesFactory;
+use MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry;
 
 defined( 'ABSPATH' ) or	die();
 
@@ -56,8 +56,8 @@ add_action( 'admin_enqueue_scripts', 'mitypes_nav_menu_enqueue_acf_uploader' );
  */
 function mitypes_nav_menu_mark_item_type( $item_id, $item, $depth, $args, $id )  {
 
-    $factory = MenuItemTypesFactory::instance();
-    $menu_item_types = $factory->getTypes();
+    $registry = MenuItemTypesRegistry::instance();
+    $menu_item_types = $registry->getTypes();
 
     $item_type =  $item->type ;
     $hide_url_of_nav_item = false ;
@@ -89,8 +89,8 @@ add_action( 'wp_nav_menu_item_custom_fields', 'mitypes_nav_menu_mark_item_type',
  */
 function mitypes_mit_items_icons_css( $hook ){
 
-    $factory = MenuItemTypesFactory::instance();
-    $menu_item_types = $factory->getTypes();
+    $registry = MenuItemTypesRegistry::instance();
+    $menu_item_types = $registry->getTypes();
 
     $nav_menu_items_has_icons = apply_filters('mitypes_nav_menu_items_has_icons', true);
 

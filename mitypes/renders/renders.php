@@ -1,6 +1,6 @@
 <?php
 
-use MXP\MITypes\MenuItemTypes\MenuItemTypesFactory;
+use MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry;
 
 defined( 'ABSPATH' ) or	die();
 
@@ -16,8 +16,8 @@ function mitypes_menu_item_custom_output( $item_output, $item, $depth, $args ) {
     // $custom_item_data = get_post_meta( $item->ID , '_mitypes_custom_item_data' , true );
 
     // is supported ? no ? classic output.
-    $factory = MenuItemTypesFactory::instance();
-    $menu_item_types = $factory->getTypes();
+    $registry = MenuItemTypesRegistry::instance();
+    $menu_item_types = $registry->getTypes();
 
     $mit_buildin = array_keys( $menu_item_types['buildin'] );
     $mit_plugin  = array_keys( $menu_item_types['plugin'] );
@@ -56,8 +56,8 @@ function mitypes_menu_item_custom_output( $item_output, $item, $depth, $args ) {
         $title = apply_filters( 'mitypes_the_title', $item->title, $item->ID );
         $title = apply_filters( 'mitypes_nav_menu_item_title', $title, $item, $args, $depth );
 
-        $factory = MenuItemTypesFactory::instance();
-        $menu_item_types = $factory->getTypes();
+        $registry = MenuItemTypesRegistry::instance();
+        $menu_item_types = $registry->getTypes();
 
         if (
             isset($menu_item_types['plugin'][$custom_item_type]['render_callback'])
