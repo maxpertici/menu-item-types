@@ -136,13 +136,3 @@ function mitypes_setup_nav_menu_item( $menu_item ){
 }
 
 add_filter( 'wp_setup_nav_menu_item' , 'mitypes_setup_nav_menu_item' );
-
-
-/**
- * Remove the meta written by versions <= 1.8, item by item, when a menu is saved
- */
-function mitypes_delete_legacy_item_data( $menu_id, $menu_item_db_id ){
-    delete_post_meta( $menu_item_db_id, '_mitypes_custom_item_data' );
-}
-
-add_action( 'wp_update_nav_menu_item', 'mitypes_delete_legacy_item_data', 10, 2 );
