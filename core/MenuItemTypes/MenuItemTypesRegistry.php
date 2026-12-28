@@ -19,7 +19,7 @@ class MenuItemTypesRegistry extends Singleton {
 	/**
 	 * Return the registry, shared with its child classes.
 	 *
-	 * To replace it, filter "mitypes_registry_class" before the mitypes_init hook.
+	 * To replace it, filter "mitypes_registry_class" before the first call.
 	 *
 	 * @return static
 	 */
@@ -89,17 +89,13 @@ class MenuItemTypesRegistry extends Singleton {
 	/**
 	 * Register a type, from an array or an object
 	 *
-	 * Must be called before acf/init, ideally on mitypes_init.
+	 * Can be called at any time once the plugin is loaded : the type waits for
+	 * acf/init if needed, or is loaded right away after it.
 	 *
 	 * @param array|object $type
 	 * @return bool false if the type is refused
 	 */
 	public function register( array|object $type ): bool {
-
-		if( $this->isCollected ){
-			_doing_it_wrong( __METHOD__, 'Menu item types must be registered on the mitypes_init hook.', '1.9' );
-			return false;
-		}
 
 		// Objects are converted later, once translations are available.
 		if( MenuItemType::isType( $type ) ){
@@ -125,12 +121,39 @@ class MenuItemTypesRegistry extends Singleton {
 			}
 		}
 
+		if( $this->isCollected ){
+			$type = $this->normalizeType( $type );
+			if( null === $type ){
+				return false;
+			}
+			$this->pluginTypes[ $type['slug'] ] = $type;
+			$this->loadTypeFields( $type );
+			return true;
+		}
+
 		add_filter( 'mitypes_item_types', function( $types ) use ( $type ) {
 			$types[] = $type;
 			return $types;
 		} );
 
 		return true;
+	}
+
+	/**
+	 * Convert a type to the array format
+	 *
+	 * @param array|object $type
+	 * @return array|null null without slug
+	 */
+	protected function normalizeType( $type ): ?array {
+
+		if( MenuItemType::isType( $type ) ){
+			$type = MenuItemType::toArray( $type );
+		} elseif( is_object( $type ) ){
+			$type = get_object_vars( $type );
+		}
+
+		return is_array( $type ) && ! empty( $type['slug'] ) ? $type : null;
 	}
 
 	/**
@@ -148,12 +171,8 @@ class MenuItemTypesRegistry extends Singleton {
 
 		$types = [];
 		foreach( $items as $i => $type ){
-			if( MenuItemType::isType( $type ) ){
-				$type = MenuItemType::toArray( $type );
-			} elseif( is_object( $type ) ){
-				$type = get_object_vars( $type );
-			}
-			if( empty( $type['slug'] ) ){
+			$type = $this->normalizeType( $type );
+			if( null === $type ){
 				continue;
 			}
 			$types[ $type['slug'] ] = $type ;

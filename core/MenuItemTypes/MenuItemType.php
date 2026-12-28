@@ -5,7 +5,7 @@ namespace MXP\MITypes\MenuItemTypes;
 /**
  * Base class to declare a menu item type as an object.
  *
- * Extend it, then register an instance on the "mitypes_init" hook :
+ * Extend it, then register an instance, on any hook once the plugin is loaded :
  * mitypes_register_type( new My_Type() );
  */
 abstract class MenuItemType {

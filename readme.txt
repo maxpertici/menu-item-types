@@ -99,10 +99,12 @@ add_action( 'mitypes_init', 'register_my_card_type' );
 The registry can be used directly too, with an array or an object :
 `\MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry::instance()->register( new My_Card_Type() );`
 
+No hook is required : register from your theme's functions.php, or from a plugin on `plugins_loaded` or later. The type is loaded at the right time.
+
 Extending MenuItemType is optional : any object with the same methods works, so your class can be declared before Menu Item Types is loaded.
 The buildin types can be extended too, for example `\MXP\MITypes\MenuItemTypes\Types\Heading`.
 
-To replace the registry by your own child class, add this before the `mitypes_init` hook :
+To replace the registry by your own child class, add this before the first type is registered :
 `add_filter( 'mitypes_registry_class', function(){ return My_Registry::class; } );`
 
 And finally, you can work in the render with some variables.
