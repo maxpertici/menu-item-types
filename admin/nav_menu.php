@@ -1,6 +1,7 @@
 <?php
 
-use MXP\MITypes\MenuItemTypes\MenuItemTypesFactory;
+use MXP\MITypes\App;
+use MXP\MITypes\Registry;
 
 defined( 'ABSPATH' ) or	die();
 
@@ -19,12 +20,34 @@ function mitypes_nav_menu_enqueue_scripts( $hook ){
         wp_enqueue_style( 'mitypes_nav_menu_style' );
     }
 
-    wp_register_script( 'mitypes_nav_menu_script', plugins_url( './js/mitypes-nav-menu.js', __FILE__ ), false, true);
+    // Must stay in the head : the menu items markup calls it from inline scripts.
+    wp_register_script( 'mitypes_nav_menu_script', plugins_url( './js/mitypes-nav-menu.js', __FILE__ ), array( 'jquery' ), App::instance()->getVersion(), false );
     wp_enqueue_script( 'mitypes_nav_menu_script' );
 
 }
 
 add_action( 'admin_enqueue_scripts', 'mitypes_nav_menu_enqueue_scripts' );
+
+
+
+/**
+ * Load the ACF uploader assets (media modal, TinyMCE, link modal) up front.
+ *
+ * ACF only enqueues them when a field that needs them is rendered. A menu item
+ * added via AJAX is rendered after the page has loaded, which is too late.
+ */
+function mitypes_nav_menu_enqueue_acf_uploader( $hook ){
+
+    if ( 'nav-menus.php' != $hook ) {
+        return;
+    }
+
+    if( function_exists( 'acf_enqueue_uploader' ) ){
+        acf_enqueue_uploader();
+    }
+}
+
+add_action( 'admin_enqueue_scripts', 'mitypes_nav_menu_enqueue_acf_uploader' );
 
 
 
@@ -35,8 +58,8 @@ add_action( 'admin_enqueue_scripts', 'mitypes_nav_menu_enqueue_scripts' );
  */
 function mitypes_nav_menu_mark_item_type( $item_id, $item, $depth, $args, $id )  {
 
-    $factory = MenuItemTypesFactory::instance();
-    $menu_item_types = $factory->getTypes();
+    $registry = Registry::instance();
+    $menu_item_types = $registry->getTypes();
 
     $item_type =  $item->type ;
     $hide_url_of_nav_item = false ;
@@ -68,8 +91,8 @@ add_action( 'wp_nav_menu_item_custom_fields', 'mitypes_nav_menu_mark_item_type',
  */
 function mitypes_mit_items_icons_css( $hook ){
 
-    $factory = MenuItemTypesFactory::instance();
-    $menu_item_types = $factory->getTypes();
+    $registry = Registry::instance();
+    $menu_item_types = $registry->getTypes();
 
     $nav_menu_items_has_icons = apply_filters('mitypes_nav_menu_items_has_icons', true);
 

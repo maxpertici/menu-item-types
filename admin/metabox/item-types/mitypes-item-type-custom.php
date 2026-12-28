@@ -1,6 +1,6 @@
 <?php
 
-use MXP\MITypes\MenuItemTypes\MenuItemTypesFactory;
+use MXP\MITypes\Registry;
 
 defined( 'ABSPATH' ) or	die();
 
@@ -42,8 +42,8 @@ add_filter( 'nav_menu_meta_box_object', 'mitypes_add_item_type_custom_metabox', 
  */
 function mitypes_item_type_custom_metabox(){
 
-	$factory = MenuItemTypesFactory::instance();
-	$menu_item_types = $factory->getTypes();
+	$registry = Registry::instance();
+	$menu_item_types = $registry->getTypes();
 
 	global $nav_menu_selected_id;
 	$current_tab = 'all';

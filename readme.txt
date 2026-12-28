@@ -3,7 +3,7 @@ Contributors: maxpertici
 Donate link: 
 Tags: Menu, Custom, Nav item
 Requires at least: 5.8
-Tested up to: 7.0
+Tested up to: 7.2
 Stable tag: 1.8
 Requires PHP: 8.0
 License: GPLv2
@@ -70,6 +70,44 @@ $args = array(
     'callback' => function(){ ... }
 );
 `
+
+You can also declare your type as an object :
+
+`
+function register_my_card_type(){
+
+    class My_Card_Type extends \MXP\MITypes\Type {
+
+        public function getSlug(): string { return 'my-card'; }
+
+        public function getLabel(): string { return __( 'My Card', 'my-card' ); }
+
+        // Return the HTML or echo it. $attributes is already escaped.
+        public function render( $item, $args, int $depth, string $attributes ) {
+            return '<a' . $attributes . '>' . esc_html( $item->title ) . '</a>';
+        }
+
+        // Optional : getIcon(), getFieldGroup(), isLink(), boot() to attach your hooks,
+        // and getTemplate() to use a render file instead of render()
+    }
+
+    mitypes_register_type( new My_Card_Type() );
+}
+add_action( 'mitypes_init', 'register_my_card_type' );
+`
+
+The registry can be used directly too, with an array or an object :
+`\MXP\MITypes\Registry::instance()->register( new My_Card_Type() );`
+
+No hook is required : register from your theme's functions.php, or from a plugin on `plugins_loaded` or later. The type is loaded at the right time.
+
+Extending Type is optional : any object with the same methods works, so your class can be declared before Menu Item Types is loaded.
+The buildin types can be extended too, for example `\MXP\MITypes\Types\Heading` : change getSlug() and getLabel(), and your type gets its own copy of the fields and the same output.
+
+Each slug must be unique : a slug already used, by a buildin type or another one, is refused.
+
+To replace the registry by your own child class, add this before the first type is registered :
+`add_filter( 'mitypes_registry_class', function(){ return My_Registry::class; } );`
 
 And finally, you can work in the render with some variables.
 You have two variables available:
