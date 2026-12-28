@@ -1,11 +1,11 @@
 <?php
 
-namespace MXP\MITypes\MenuItemTypes\Types;
+namespace MXP\MITypes\Types;
 
 use MXP\MITypes\App;
-use MXP\MITypes\MenuItemTypes\MenuItemType;
+use MXP\MITypes\Type;
 
-class Heading extends MenuItemType {
+class Heading extends Type {
 
 	public function getSlug(): string {
 		return 'heading';
@@ -16,7 +16,7 @@ class Heading extends MenuItemType {
 	}
 
 	public function getTemplate(): string {
-		return dirname( __DIR__, 3 ) . '/mitypes/renders/templates/heading.php';
+		return dirname( __DIR__, 2 ) . '/mitypes/renders/templates/heading.php';
 	}
 
 	public function getFieldGroup(): array|string|null {

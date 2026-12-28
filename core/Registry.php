@@ -1,12 +1,10 @@
 <?php
 
-namespace MXP\MITypes\MenuItemTypes;
+namespace MXP\MITypes;
 
-use MXP\MITypes\App;
-use MXP\MITypes\Plugin;
 use MXP\MITypes\Base\Singleton;
 
-class MenuItemTypesRegistry extends Singleton {
+class Registry extends Singleton {
 
 	protected App|null $app = null ;
 	protected bool $isLoaded = false;
@@ -14,7 +12,7 @@ class MenuItemTypesRegistry extends Singleton {
 	protected array $buildinTypes = [];
 	protected array $pluginTypes = [];
 
-	private static ?MenuItemTypesRegistry $current = null;
+	private static ?Registry $current = null;
 
 	/**
 	 * Return the registry, shared with its child classes.
@@ -29,7 +27,7 @@ class MenuItemTypesRegistry extends Singleton {
 			$class = apply_filters( 'mitypes_registry_class', static::class );
 
 			if( ! is_string( $class ) || ! is_a( $class, self::class, true ) ){
-				_doing_it_wrong( __METHOD__, 'mitypes_registry_class must return a child class of MenuItemTypesRegistry.', '1.9' );
+				_doing_it_wrong( __METHOD__, 'mitypes_registry_class must return a child class of MXP\MITypes\Registry.', '1.9' );
 				$class = static::class;
 			}
 			self::$current = new $class();
@@ -73,8 +71,8 @@ class MenuItemTypesRegistry extends Singleton {
 				continue;
 			}
 			$settings = include $directory . $file ;
-			if( MenuItemType::isType( $settings ) ){
-				$settings = MenuItemType::toArray( $settings );
+			if( Type::isType( $settings ) ){
+				$settings = Type::toArray( $settings );
 			}
 			if( ! is_array( $settings ) ){
 				continue;
@@ -98,9 +96,9 @@ class MenuItemTypesRegistry extends Singleton {
 	public function register( array|object $type ): bool {
 
 		// Objects are converted later, once translations are available.
-		if( MenuItemType::isType( $type ) ){
+		if( Type::isType( $type ) ){
 
-			if( ! MenuItemType::hasOutput( $type ) ){
+			if( ! Type::hasOutput( $type ) ){
 				return false;
 			}
 
@@ -147,8 +145,8 @@ class MenuItemTypesRegistry extends Singleton {
 	 */
 	protected function normalizeType( $type ): ?array {
 
-		if( MenuItemType::isType( $type ) ){
-			$type = MenuItemType::toArray( $type );
+		if( Type::isType( $type ) ){
+			$type = Type::toArray( $type );
 		} elseif( is_object( $type ) ){
 			$type = get_object_vars( $type );
 		}

@@ -1,11 +1,11 @@
 <?php
 
-namespace MXP\MITypes\MenuItemTypes\Types;
+namespace MXP\MITypes\Types;
 
 use MXP\MITypes\App;
-use MXP\MITypes\MenuItemTypes\MenuItemType;
+use MXP\MITypes\Type;
 
-class NoLink extends MenuItemType {
+class NoLink extends Type {
 
 	public function getSlug(): string {
 		return 'nolink';
@@ -16,7 +16,7 @@ class NoLink extends MenuItemType {
 	}
 
 	public function getTemplate(): string {
-		return dirname( __DIR__, 3 ) . '/mitypes/renders/templates/nolink.php';
+		return dirname( __DIR__, 2 ) . '/mitypes/renders/templates/nolink.php';
 	}
 
 	public function getFieldGroup(): array|string|null {

@@ -1,6 +1,6 @@
 <?php
 
-use MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry;
+use MXP\MITypes\Registry;
 
 defined( 'ABSPATH' ) or	die();
 
@@ -16,7 +16,7 @@ function mitypes_menu_item_custom_output( $item_output, $item, $depth, $args ) {
     // $custom_item_data = get_post_meta( $item->ID , '_mitypes_custom_item_data' , true );
 
     // is supported ? no ? classic output.
-    $registry = MenuItemTypesRegistry::instance();
+    $registry = Registry::instance();
     $menu_item_types = $registry->getTypes();
 
     $mit_buildin = array_keys( $menu_item_types['buildin'] );
@@ -56,7 +56,7 @@ function mitypes_menu_item_custom_output( $item_output, $item, $depth, $args ) {
         $title = apply_filters( 'mitypes_the_title', $item->title, $item->ID );
         $title = apply_filters( 'mitypes_nav_menu_item_title', $title, $item, $args, $depth );
 
-        $registry = MenuItemTypesRegistry::instance();
+        $registry = Registry::instance();
         $menu_item_types = $registry->getTypes();
 
         if (

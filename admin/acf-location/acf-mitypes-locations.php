@@ -1,6 +1,6 @@
 <?php
 
-use MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry;
+use MXP\MITypes\Registry;
 
 if( ! defined( 'ABSPATH' ) ) exit;
 
@@ -17,7 +17,7 @@ class MITYPES_ACF_Location_Menu_Item_Types extends ACF_Location {
 
     public function get_values( $rule ) {
 
-        $registry = MenuItemTypesRegistry::instance();
+        $registry = Registry::instance();
         $menu_item_types = $registry->getTypes();
 
         $choices = array();

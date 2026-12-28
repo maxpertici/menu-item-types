@@ -1,6 +1,6 @@
 <?php
 
-use MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry;
+use MXP\MITypes\Registry;
 
 /**
  * Register Menu Item Type
@@ -13,7 +13,7 @@ use MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry;
  * render_callback
  * callback
  *
- * @param array|object $args Array of settings, or object (see MXP\MITypes\MenuItemTypes\MenuItemType)
+ * @param array|object $args Array of settings, or object (see MXP\MITypes\Type)
  * @return bool false if the type is refused
  */
 function mitypes_register_type( $args = array() ){
@@ -22,5 +22,5 @@ function mitypes_register_type( $args = array() ){
         $args = wp_parse_args( $args );
     }
 
-    return MenuItemTypesRegistry::instance()->register( $args );
+    return Registry::instance()->register( $args );
 }

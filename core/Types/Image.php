@@ -1,11 +1,11 @@
 <?php
 
-namespace MXP\MITypes\MenuItemTypes\Types;
+namespace MXP\MITypes\Types;
 
 use MXP\MITypes\App;
-use MXP\MITypes\MenuItemTypes\MenuItemType;
+use MXP\MITypes\Type;
 
-class Image extends MenuItemType {
+class Image extends Type {
 
 	public function getSlug(): string {
 		return 'image';
@@ -16,7 +16,7 @@ class Image extends MenuItemType {
 	}
 
 	public function getTemplate(): string {
-		return dirname( __DIR__, 3 ) . '/mitypes/renders/templates/image.php';
+		return dirname( __DIR__, 2 ) . '/mitypes/renders/templates/image.php';
 	}
 
 	public function boot(): void {

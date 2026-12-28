@@ -1,11 +1,11 @@
 <?php
 
-namespace MXP\MITypes\MenuItemTypes\Types;
+namespace MXP\MITypes\Types;
 
 use MXP\MITypes\App;
-use MXP\MITypes\MenuItemTypes\MenuItemType;
+use MXP\MITypes\Type;
 
-class Paragraph extends MenuItemType {
+class Paragraph extends Type {
 
 	public function getSlug(): string {
 		return 'paragraph';
@@ -16,7 +16,7 @@ class Paragraph extends MenuItemType {
 	}
 
 	public function getTemplate(): string {
-		return dirname( __DIR__, 3 ) . '/mitypes/renders/templates/paragraph.php';
+		return dirname( __DIR__, 2 ) . '/mitypes/renders/templates/paragraph.php';
 	}
 
 	public function getFieldGroup(): array|string|null {

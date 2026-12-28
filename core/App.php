@@ -3,7 +3,6 @@
 namespace MXP\MITypes;
 
 use MXP\MITypes\Base\Plugin;
-use MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry;
 
 final class App extends Plugin {
 
@@ -120,7 +119,7 @@ final class App extends Plugin {
 	 * @return void
 	 */
 	function loadTypesFactory(){
-		$registry = MenuItemTypesRegistry::instance();
+		$registry = Registry::instance();
 		$registry->load();
 		$registry->registerBuildInTypes();
 		$registry->registerPluginTypes();

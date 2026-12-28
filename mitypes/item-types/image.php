@@ -25,4 +25,4 @@ function mitypes_load_nav_menu_image_item_sizes( $field ) {
 }
 
 
-return new \MXP\MITypes\MenuItemTypes\Types\Image();
+return new \MXP\MITypes\Types\Image();

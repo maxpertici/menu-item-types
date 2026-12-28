@@ -1,10 +1,10 @@
 <?php
 
-namespace MXP\MITypes\MenuItemTypes\Types;
+namespace MXP\MITypes\Types;
 
-use MXP\MITypes\MenuItemTypes\MenuItemType;
+use MXP\MITypes\Type;
 
-class PostTypeArchive extends MenuItemType {
+class PostTypeArchive extends Type {
 
 	public function getSlug(): string {
 		return 'post_type_archive';

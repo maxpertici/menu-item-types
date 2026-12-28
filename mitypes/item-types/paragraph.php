@@ -1,3 +1,3 @@
 <?php
 
-return new \MXP\MITypes\MenuItemTypes\Types\Paragraph();
+return new \MXP\MITypes\Types\Paragraph();

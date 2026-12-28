@@ -1,3 +1,3 @@
 <?php
 
-return new \MXP\MITypes\MenuItemTypes\Types\NoLink();
+return new \MXP\MITypes\Types\NoLink();

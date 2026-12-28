@@ -1,7 +1,7 @@
 <?php
 
 use MXP\MITypes\App;
-use MXP\MITypes\MenuItemTypes\MenuItemTypesRegistry;
+use MXP\MITypes\Registry;
 
 defined( 'ABSPATH' ) or	die();
 
@@ -18,7 +18,7 @@ function mitypes_setup_nav_menu_item( $menu_item ){
 	
     if( $menu_item->type == 'custom' ){
 
-        $registry = MenuItemTypesRegistry::instance();
+        $registry = Registry::instance();
         $menu_item_types = $registry->getTypes();
 
         $app = App::instance();

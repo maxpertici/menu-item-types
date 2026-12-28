@@ -1,3 +1,3 @@
 <?php
 
-return new \MXP\MITypes\MenuItemTypes\Types\PostTypeArchive();
+return new \MXP\MITypes\Types\PostTypeArchive();
